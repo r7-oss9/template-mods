@@ -1,16 +1,16 @@
 {
-	"geode": "{{ geode }}",
+	"geode": "5.0.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"id": "{{ id }}",
-	"name": "{{ name }}",
-	"version": "{{ version }}",
-	"developer": "{{ developer }}",
-	"description": "{{ description }}",
+	"id": "r7-oss9.hide-testmode",
+	"name": "Hide Testmode",
+	"version": "v1.0.0",
+	"developer": "r7-oss9",
+	"description": "Sets TESTMODE label opacity to 10%.",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	}
