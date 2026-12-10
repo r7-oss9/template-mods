@@ -19,3 +19,4 @@ jobs:
           target: win
           path: minimal
           sdk: latest
+          upload: true
