@@ -18,3 +18,4 @@ jobs:
         with:
           target: win
           path: minimal
+          sdk: latest
