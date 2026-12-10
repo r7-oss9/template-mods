@@ -3,32 +3,41 @@
 
 using namespace geode::prelude;
 
-class $modify(MyPlayLayer, PlayLayer) {
-    void hideTestmodeLabel() {
-        if (auto label = typeinfo_cast<CCLabelBMFont*>(this->getChildByID("testmode-label"))) {
-            label->setOpacity(0);
-            label->setVisible(false);
-            return;
-        }
-        for (auto* child : CCArrayExt<CCNode*>(this->getChildren())) {
+static void hideTestmodeInNode(CCNode* root) {
+    if (!root) return;
+
+    if (auto label = typeinfo_cast<CCLabelBMFont*>(root->getChildByID("testmode-label"))) {
+        label->setOpacity(0);
+        label->setVisible(false);
+    }
+
+    if (auto children = root->getChildren()) {
+        for (auto* child : CCArrayExt<CCNode*>(children)) {
             if (auto label = typeinfo_cast<CCLabelBMFont*>(child)) {
                 if (std::string_view(label->getString()) == "TESTMODE") {
                     label->setOpacity(0);
                     label->setVisible(false);
-                    break;
                 }
             }
+            hideTestmodeInNode(child);
         }
     }
+}
 
+class $modify(MyPlayLayer, PlayLayer) {
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
-        this->hideTestmodeLabel();
+        hideTestmodeInNode(this);
         return true;
     }
 
     void startGame() {
         PlayLayer::startGame();
-        this->hideTestmodeLabel();
+        hideTestmodeInNode(this);
+    }
+
+    void resetLevel() {
+        PlayLayer::resetLevel();
+        hideTestmodeInNode(this);
     }
 };
